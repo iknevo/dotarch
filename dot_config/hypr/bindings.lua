@@ -12,7 +12,7 @@ hl.unbind("SUPER + SLASH")
 hl.unbind("SUPER + code:61")
 hl.unbind("SUPER + ALT + code:61")
 
-o.bind("SUPER + SLASH", "Show key bindings", "omarchy-menu-keybindings")
+o.bind("SUPER + SLASH", "Show key bindings", "~/.config/hypr/scripts/keybindings-menu.sh")
 
 hl.unbind("SUPER + SHIFT + ALT + G")
 hl.unbind("SUPER + SHIFT + G")
