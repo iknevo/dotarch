@@ -9,6 +9,7 @@ hl.unbind("SUPER + K")
 hl.unbind("SUPER + CTRL + K")
 hl.unbind("SUPER + SHIFT + SLASH")
 hl.unbind("SUPER + SLASH")
+hl.unbind("SUPER + ALT + SLASH")
 hl.unbind("SUPER + code:61")
 hl.unbind("SUPER + ALT + code:61")
 

@@ -32,12 +32,21 @@ require("default.hypr.toggles")
 require("default.hypr.require_optional").module("hypr.trackpad_input_controls")
 -- <<< io.github.yashasewi.trackpad-input-controls managed include <<<
 
--- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
-do local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end
 
 -- hyprmoncfg's generated file rebinds Super + / and Super + Alt + / to monitor
--- scaling and loads last, so restore the slash bindings from hypr/bindings.lua.
-if type(o) == "table" and type(o.rebind) == "function" then
-  o.rebind("SUPER + SLASH", "Show key bindings", "~/.config/hypr/scripts/keybindings-menu.sh")
-  hl.unbind("SUPER + ALT + SLASH")
+-- scaling, and its include has to stay last (`hyprmoncfg doctor`), so nothing
+-- placed here can rebind the keys afterwards. Instead, ignore its scaling
+-- rebinds so Super + / keeps opening the key bindings menu from hypr/bindings.lua.
+if type(o) == "table" and type(o.rebind) == "function" and not o.nevo_skip_monitor_scaling_rebinds then
+  local rebind = o.rebind
+  o.nevo_skip_monitor_scaling_rebinds = true
+  o.rebind = function(keys, description, ...)
+    if type(description) == "string" and description:find("^Monitor scaling") then
+      return
+    end
+    return rebind(keys, description, ...)
+  end
 end
+
+-- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
+do local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end
