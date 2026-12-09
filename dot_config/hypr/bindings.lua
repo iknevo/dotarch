@@ -148,3 +148,16 @@ o.bind("SUPER + CTRL + SHIFT + L", "Lock system", "omarchy-system-lock")
 
 o.bind("SUPER + CTRL + SHIFT + H", "Hardware menu", "omarchy-menu toggle hardware")
 o.bind("SUPER + ALT + A", "Resume AI Session", "omarchy-shell shell toggle anagrius.resume")
+
+-- Dictation: push-to-talk on Super + D (hold) instead of Right Alt.
+if o.dictation_installed() then
+	hl.unbind("ALT + Alt_R")
+	hl.unbind("ISO_Level3_Shift")
+	o.bind_hold(
+		"SUPER + D",
+		"Start dictation (push-to-talk)",
+		"omarchy-dictation start",
+		"Stop dictation (push-to-talk)",
+		"omarchy-dictation stop"
+	)
+end
