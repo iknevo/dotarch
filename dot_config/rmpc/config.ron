@@ -9,28 +9,22 @@
     on_song_change: None,
     volume_step: 5,
     max_fps: 30,
-    scrolloff: 0,
-    wrap_navigation: false,
+    scrolloff: 4,
+    wrap_navigation: true,
     enable_mouse: true,
     enable_config_hot_reload: true,
     status_update_interval_ms: 1000,
-    rewind_to_start_sec: None,
+    rewind_to_start_sec: 5,
     reflect_changes_to_playlist: false,
-    select_current_song_on_change: false,
+    select_current_song_on_change: true,
     browser_song_sort: [Disc, Track, Artist, Title],
     directories_sort: SortFormat(group_by_type: true, reverse: false),
     album_art: (
         method: Auto,
         max_size_px: (width: 1200, height: 1200),
         disabled_protocols: ["http://", "https://"],
-        vertical_align: Center,
+        vertical_align: Top,
         horizontal_align: Center,
-    ),
-    statusbar: (
-        enabled: true,
-        left: ["state", "song"],
-        center: ["queue_length", "queue_time_total"],
-        right: ["volume"],
     ),
     keybinds: (
         global: {
@@ -132,7 +126,13 @@
                 panes: [
                     (size: "40%", pane: Pane(AlbumArt)),
                     (size: "2", pane: Pane(Empty())),
-                    (size: "60%", pane: Pane(Queue)),
+                    (size: "60%", pane: Split(
+                        direction: Vertical,
+                        panes: [
+                            (size: "2", borders: "BOTTOM", pane: Pane(QueueHeader())),
+                            (size: "100%", pane: Pane(Queue)),
+                        ],
+                    )),
                 ],
             ),
         ),
