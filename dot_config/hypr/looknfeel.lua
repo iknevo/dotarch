@@ -2,32 +2,32 @@
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general
 hl.config({
-	general = {
-		gaps_in = 0,
-		gaps_out = 0,
-	},
+  general = {
+    gaps_in = 0,
+    gaps_out = 0,
+  },
 })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
 hl.config({
-	decoration = {
-		rounding = 1,
-		active_opacity = 1.0,
-		inactive_opacity = 0.9,
-		fullscreen_opacity = 1.0,
-	},
+  decoration = {
+    rounding = 1,
+    active_opacity = 1.0,
+    inactive_opacity = 0.9,
+    fullscreen_opacity = 1.0,
+  },
 })
 
 o.window("org.omarchy.btop", {
-	tag = "-floating-window",
+  tag = "-floating-window",
 })
 
 o.window("initial_class:org.omarchy.btop", {
-	tile = true,
+  tile = true,
 })
 
 o.window(".*", {
-	opacity = "1 0.95",
+  opacity = "1 0.95",
 })
 
 o.window("org.omarchy.about", { size = { 1070, 800 } })
@@ -49,12 +49,12 @@ o.window("org.omarchy.about", { size = { 1070, 800 } })
 -- })
 
 -- https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/
--- hl.config({
---   scrolling = {
---     -- See only one column per screen instead of two.
---     column_width = 0.97,
---   },
--- })
+hl.config({
+  scrolling = {
+    -- See only one column per screen instead of two.
+    column_width = 1.0,
+  },
+})
 
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
