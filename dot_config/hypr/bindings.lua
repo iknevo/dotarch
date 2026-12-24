@@ -168,3 +168,7 @@ if o.dictation_installed() then
 end
 
 pcall(require, "hypr.yinon_keys") -- omarchy-keys (generated bindings)
+
+-- >>> gpappas.keymouse: added by the Keyboard Mouse plugin (SUPER + N). Skipped once the plugin is removed.
+do local p = os.getenv("HOME") .. "/.config/omarchy/plugins/gpappas.keymouse/keymouse.lua" local f = io.open(p) if f then f:close() dofile(p) end end
+-- <<< gpappas.keymouse
