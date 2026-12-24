@@ -2,7 +2,12 @@ hl.unbind("SUPER + SHIFT + F")
 o.bind("SUPER + SHIFT + PERIOD", "File manager", "uwsm app -- nautilus --new-window")
 
 hl.unbind("SUPER + SHIFT + O")
+hl.unbind("SUPER + SHIFT + M")
+hl.unbind("SUPER + SHIFT + S")
+
 o.bind("SUPER + SHIFT + O", "Obsidian", 'omarchy-launch-or-focus obsidian "uwsm-app -- obsidian"')
+o.bind("SUPER + SHIFT + M", "YouTube Music", "uwsm app -- ytm-rs")
+o.bind("SUPER + SHIFT + S", "Music", { omarchy = "spotify" })
 
 hl.unbind("SUPER + SHIFT + K")
 hl.unbind("SUPER + K")
@@ -40,9 +45,9 @@ hl.unbind("SUPER + SHIFT + T")
 
 o.bind("SUPER + R", "Screenshot", "omarchy-capture-screenshot")
 o.bind(
-	"SUPER + SHIFT + R",
-	"Screenrecording",
-	"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord"
+  "SUPER + SHIFT + R",
+  "Screenrecording",
+  "omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord"
 )
 
 hl.unbind("SUPER + grave")
@@ -55,9 +60,9 @@ o.bind("SUPER + SHIFT + CTRL + B", "Browser (private)", { omarchy = "browser --p
 
 o.bind("SUPER + SHIFT + BACKSLASH", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
 o.bind(
-	"SUPER + ALT + BACKSLASH",
-	"Move window to Quake console",
-	hl.dsp.window.move({ workspace = "special:qconsole", follow = false })
+  "SUPER + ALT + BACKSLASH",
+  "Move window to Quake console",
+  hl.dsp.window.move({ workspace = "special:qconsole", follow = false })
 )
 
 -- Close windows
@@ -151,13 +156,15 @@ o.bind("SUPER + ALT + A", "Resume AI Session", "omarchy-shell shell toggle anagr
 
 -- Dictation: push-to-talk on Super + D (hold) instead of Right Alt.
 if o.dictation_installed() then
-	hl.unbind("ALT + Alt_R")
-	hl.unbind("ISO_Level3_Shift")
-	o.bind_hold(
-		"SUPER + D",
-		"Start dictation (push-to-talk)",
-		"omarchy-dictation start",
-		"Stop dictation (push-to-talk)",
-		"omarchy-dictation stop"
-	)
+  hl.unbind("ALT + Alt_R")
+  hl.unbind("ISO_Level3_Shift")
+  o.bind_hold(
+    "SUPER + D",
+    "Start dictation (push-to-talk)",
+    "omarchy-dictation start",
+    "Stop dictation (push-to-talk)",
+    "omarchy-dictation stop"
+  )
 end
+
+pcall(require, "hypr.yinon_keys") -- omarchy-keys (generated bindings)
